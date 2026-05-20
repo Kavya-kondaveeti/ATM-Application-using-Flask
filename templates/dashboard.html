@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% block title %}<title>ATM Dashboard</title>{% endblock %}
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+    <nav>
+        <h1>ATM Application</h1>
+        <!-- #displaying username by jinja syntax -->
+        <p style="color: aliceblue;"> {{request.cookies.get('UserId')}} </p>
+
+        <ul>
+            <li><a href="{{url_for('Deposit')}}">Deposit</a></li>
+            <li><a href="{{url_for('Withdraw')}}">Withdraw</a></li>
+            <li><a href="{{url_for('userstatements')}}">Statements</a></li>
+            <li><a href="{{url_for('userbalance')}}">Balance</a></li>
+            <li><a href="{{url_for('logout')}}">Logout</a></li>
+        </ul>
+    </nav>
+
+    {% block content %}
+    <div class="dashboard-container">
+        <h2>Welcome to ATM Dashboard</h2>
+        <div class="cards">
+
+            <div class="card">
+                <h3>Deposit</h3>
+                <p>Add money to your account</p>
+                <a href="{{url_for('Deposit')}} ">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Withdraw</h3>
+                <p>Withdraw money safely</p>
+                <a href="{{url_for('Withdraw')}}">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Statements</h3>
+                <p>View transaction history</p>
+                <a href="{{url_for('userstatements')}}
+                ">Open</a>
+            </div>
+
+            <div class="card">
+                <h3>Logout</h3>
+                <p>Logout from account</p>
+                <a href="logout.html">Logout</a>
+            </div>
+
+        </div>
+
+    </div>
+    {% endblock %}
+
+</body>
+</html>

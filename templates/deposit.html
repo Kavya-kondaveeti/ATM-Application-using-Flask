@@ -1,0 +1,14 @@
+<!-- jinja inheritance  -->
+
+{% extends 'dashboard.html' %}
+{% block title %}<title>Deposit</title>{% endblock %}
+{% block content %}
+    <center>
+        <h1>Deposit Amount</h1>
+        <form method="POST">
+            <input type="text" name="Deposit_Amount" placeholder="Enter Amount"/><br><br>
+            <button>Submit</button>
+        </form>
+    </center>
+
+{% endblock %}
